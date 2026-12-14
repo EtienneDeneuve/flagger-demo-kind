@@ -50,3 +50,8 @@ jobs:
           test -f Brewfile
           test -f devenv.nix
           test -f devenv.yaml
+
+      - name: Validate local Markdown links and headings
+        run: |
+          python3 -m unittest -q scripts/test_markdown_links.py
+          python3 scripts/check-markdown-links.py --root .
