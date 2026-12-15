@@ -51,6 +51,14 @@ class MarkdownLinksTests(unittest.TestCase):
         self.assertEqual(len(check(self.root)), 1)
         self.assertIn("outside repository", check(self.root)[0])
 
+    def test_valid_parent_relative_link(self):
+        self.write("README.md", "# Intro\n")
+        self.write(
+            "docs/guide.md",
+            "[up](../README.md)\n[anchored](../README.md#intro)\n",
+        )
+        self.assertEqual(check(self.root), [])
+
     def test_duplicate_heading_slugs(self):
         self.write("README.md", "# Same\n# Same\n[link](#same-1)\n")
         self.assertEqual(check(self.root), [])
